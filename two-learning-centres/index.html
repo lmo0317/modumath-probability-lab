@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One grant, two learning centres · ModuMath</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f6ed;color:#213632;font:1rem/1.55 system-ui,sans-serif}main,footer{max-width:44rem;margin:0 auto;padding:1.3rem}h1{font-size:clamp(2rem,6vw,3.15rem);line-height:1.08;margin:.3em 0}h2{font-size:1.26rem;margin:1.2em 0 .4em}p{margin:.6rem 0}table{width:100%;border-collapse:collapse;background:white;margin:.8em 0}th,td{text-align:left;padding:.55em;border-bottom:1px solid #ced7ca}caption{text-align:left;font-weight:bold}button,select{font:inherit;padding:.55em .75em;border:1px solid #35745d;border-radius:.3rem}button{color:white;background:#19583e;cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #a44000;outline-offset:2px}.actions{display:flex;gap:.5rem;flex-wrap:wrap}.result{background:#edf3e9;border-left:4px solid #458257;padding:.9em;margin:.8rem 0}footer{border-top:1px solid #c7cfbd}a{color:#085238}summary{cursor:pointer;color:#094f39}dd{margin:0 0 .4em}dt{font-weight:650}
+</style>
+<main>
+<h1>One grant, two learning centres</h1>
+<p lang="hi">एक अनुदान, दो अध्ययन केंद्र</p>
+<p>You have ₹1,200 for one extra maths class. Centre A can give three more learners a place in class this week. Centre B can give six more learners a place for the same money. These are fictional numbers for a classroom game.</p>
+<p lang="hi">₹1,200 में केंद्र A के तीन या केंद्र B के छह और विद्यार्थी इस हफ़्ते कक्षा में आ सकते हैं। दोनों में से एक केंद्र चुनें।</p>
+<table><caption>This week, before the grant</caption><thead><tr><th>Centre</th><th>Enrolled</th><th>Attending</th></tr></thead>
+<tbody><tr><th>A</th><td>10</td><td>6</td></tr><tr><th>B</th><td id="enrolled">100</td><td id="attending">40</td></tr></tbody></table>
+<p><label>Enrolment at B <select id="size"><option selected>100</option><option>20</option><option>10</option></select></label></p>
+<h2>Which centre gets the class?</h2>
+<p>Decide who gets one vote in your score: each learner or each centre. Predict whether the two ways of keeping score favour the same choice.</p>
+<div class="actions"><button type="button" data-centre="A">Fund A (+3)</button><button type="button" data-centre="B">Fund B (+6)</button></div>
+<section id="result" class="result" aria-live="polite" hidden></section>
+<details><summary>Facilitator’s debrief · <span lang="hi">चर्चा</span></summary>
+<p>With 100 enrolled at B, funding A gives 49 attending out of 110. Funding B gives 52 out of 110. But if each centre counts equally, funding A wins: (90% + 40%)/2 = 65%, compared with (60% + 46%)/2 = 53%.</p>
+<p>Try 20 enrolled at B. The two options now tie on the equal-centre score. At 10 enrolled at B, both scores favour B. What should a funder publish alongside a single percentage?</p>
+<p lang="hi">किस आंकड़े में हर विद्यार्थी को बराबर वज़न मिलता है और किसमें हर केंद्र को? केवल प्रतिशत देने से कौन-सी जानकारी छूट जाती है?</p>
+</details>
+</main>
+<footer>Made by ModuMath. <a href="https://math.hjinlabs.com/?lang=en&amp;utm_source=impactmojo_centres&amp;utm_medium=workshop_game&amp;utm_campaign=india_math">Try a maths problem in ModuMath (English)</a>.</footer>
+<script>
+const size=document.querySelector('#size');
+const result=document.querySelector('#result');
+function displayPercent(rate){return Number((rate*100).toFixed(1))+'%';}
+function showResult(centre) {
+  const enrolledB=Number(size.value);
+  const atA=6+(centre==='A'?3:0);
+  const atB=enrolledB*0.4+(centre==='B'?6:0);
+  const total=atA+atB;
+  const enrolled=10+enrolledB;
+  const equalRate=(atA/10+atB/enrolledB)/2;
+  result.hidden=false;
+  result.replaceChildren();
+  const heading=document.createElement('strong');heading.textContent='You funded centre '+centre;result.append(heading);
+  const measures=document.createElement('dl');
+  for(const [label,value] of [
+    ['Giving each learner equal weight',total+' / '+enrolled+' = '+displayPercent(total/enrolled)],
+    ['Giving each centre equal weight','('+displayPercent(atA/10)+' + '+displayPercent(atB/enrolledB)+') / 2 = '+displayPercent(equalRate)]
+  ]){const term=document.createElement('dt');term.textContent=label;const detail=document.createElement('dd');detail.textContent=value;measures.append(term,detail);}
+  result.append(measures);
+}
+for(const button of document.querySelectorAll('[data-centre]'))button.addEventListener('click',()=>showResult(button.dataset.centre));
+size.addEventListener('change',()=>{document.querySelector('#enrolled').textContent=size.value;document.querySelector('#attending').textContent=Number(size.value)*0.4;result.hidden=true;});
+</script>
+</html>
