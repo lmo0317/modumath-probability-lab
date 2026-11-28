@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How fast must the printer be? · ModuMath</title>
+<style>
+  :root { font: 17px/1.55 system-ui, sans-serif; color: #172b38; background: #f2f5f1 }
+  body { box-sizing: border-box; max-width: 44rem; margin: 0 auto; padding: 2rem 1rem }
+  main { background: white; border: 1px solid #c5d6cd; padding: clamp(1rem, 5vw, 2.5rem); border-radius: .8rem }
+  h1 { font-size: clamp(1.75rem, 5vw, 2.6rem); line-height: 1.1; margin: 0 0 1.2rem }
+  form { display: grid; gap: .75rem; margin: 1.2rem 0 }
+  input, select, button { font: inherit; padding: .5rem; max-width: 100%; box-sizing: border-box }
+  button { background: #165643; color: white; border: 0; border-radius: .35rem; cursor: pointer }
+  .result { background: #edf5ee; padding: .9rem; margin: 1rem 0 }
+  .result:empty { display: none }
+  summary { cursor: pointer }
+  footer { margin-top: 2rem; font-size: .9rem }
+  a { color: #134c81 }
+</style>
+<main>
+  <h1>How fast must the printer be?</h1>
+  <p>A campus print room needs four batches of <strong>8, 13, 19 and 24 sheets</strong>. In one time slot, the printer can work on just one batch. A batch may continue in the next slot. If it finishes early, the next batch still waits for a new slot.</p>
+  <p lang="hi">एक समय-खंड में केवल एक बैच छप सकता है। चार बैचों में 8, 13, 19 और 24 पन्ने हैं। सभी बैच समय पर पूरे करने के लिए हर समय-खंड में कम से कम कितने पन्ने छापने होंगे?</p>
+  <form id="practice">
+    <label for="budget">Time slots available · <span lang="hi">उपलब्ध समय-खंड</span></label>
+    <select id="budget"><option>8</option><option>7</option><option>6</option></select>
+    <label for="rate">Your minimum rate (sheets per slot) · <span lang="hi">न्यूनतम दर</span></label>
+    <input id="rate" type="number" min="1" max="64" step="1" required>
+    <button>Test this rate · <span lang="hi">जाँचें</span></button>
+  </form>
+  <div class="result" id="result" role="status" aria-live="polite"></div>
+  <details><summary>Why can we use binary search?</summary>
+    <p>For each batch, divide its sheet count by the rate and round up. Add the four results. The sum can stay the same or fall as the rate rises. Once a rate fits the budget, every faster rate also fits. To prove your rate is the minimum, test one less.</p>
+    <p>Dividing 64 total sheets by the slot budget misses the unused capacity at the end of each batch.</p>
+  </details>
+  <footer>Made by ModuMath, HJIN Labs (South Korea). <a href="https://math.hjinlabs.com/?lang=en&amp;utm_source=india_cs_print_room&amp;utm_medium=community&amp;utm_campaign=india_math#/?section=practice">Open ModuMath practice</a></footer>
+</main>
+<script>
+  const batches = [8, 13, 19, 24];
+  const form = document.querySelector('#practice');
+  const budgetField = document.querySelector('#budget');
+  const rateField = document.querySelector('#rate');
+  const result = document.querySelector('#result');
+  function slotsNeeded(rate) {
+    return batches.map(sheets => Math.ceil(sheets / rate));
+  }
+  const total = slots => slots.reduce((sum, n) => sum + n, 0);
+  form.addEventListener('input', () => { result.textContent = ''; });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const rate = rateField.valueAsNumber;
+    const budget = Number(budgetField.value);
+    const slots = slotsNeeded(rate);
+    const used = total(slots);
+    let feedback;
+    if (used > budget) {
+      feedback = 'Over budget. Try a faster rate.';
+    } else if (rate > 1 && total(slotsNeeded(rate - 1)) <= budget) {
+      feedback = 'The batches finish on time. A slower rate also works.';
+    } else {
+      feedback = 'This is the minimum. At ' + (rate - 1) + ' sheets per slot, the same batches need ' + total(slotsNeeded(rate - 1)) + ' slots.';
+    }
+    result.textContent = slots.join(' + ') + ' = ' + used + ' slots. ' + feedback;
+  });
+</script>
+</html>
