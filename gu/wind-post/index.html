@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="gu"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>પવન ટપાલ · Wind Post | ModuMath</title>
+<style>
+* { box-sizing: border-box }
+body { background: #e7edf0; color: #17364b; margin: 0; font: 16px/1.5 "Nirmala UI",system-ui,sans-serif }
+main { width: min(680px,100%); margin: auto; padding: 18px clamp(15px,4vw,32px) }
+header { border-top: 6px solid #176c78; padding-top: 12px }
+h1 { margin: 0; font-size: clamp(2rem,6vw,3rem); line-height: 1.2 }
+h1 small { font-size: .46em; color: #477079; white-space: nowrap }
+p { margin: 8px 0 }
+#coords { font-weight: 700 }
+#map { display: grid; grid-template-columns: repeat(5,1fr); gap: 2px; width: min(100%,400px); margin: 12px auto; background: #94b4b6; border: 2px solid #608688 }
+.cell { aspect-ratio: 1; position: relative; display: grid; place-items: center; background: #f6f7e9; font-size: clamp(20px,5vw,32px) }
+.cell small { position: absolute; bottom: 1px; left: 4px; font: 10px/1.2 system-ui,sans-serif; color: #405e64 }
+.past { background: #d3e5df }
+.target { color: #9e382d; font-weight: 800 }
+.current { background: #0b5868; color: white }
+.current small { color: white }
+#cards,.tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 }
+button { font: inherit; font-weight: 650; color: #fff; background: #155a68; border: 1px solid #105260; border-radius: 7px; padding: 8px 12px; cursor: pointer }
+button:focus-visible { outline: 3px solid #a4431f; outline-offset: 2px }
+.tools button { color: #234555; background: #f5f7f5 }
+button:disabled { opacity: .42; cursor: default }
+#msg { min-height: 1.5em }
+footer { border-top: 1px solid #98b1b2; margin-top: 18px; padding-top: 10px; font-size: .9rem }
+a { color: #125267 }
+</style></head><body><main>
+<header><h1>પવન ટપાલ <small lang="en">Wind Post</small></h1>
+<p>કપડવંજના કલ્પિત નકશા પર પત્ર ✉ને ધ્વજ ⚑ સુધી પહોંચાડો. દરેક પવન કાર્ડ એક જ વાર વાપરી શકાય. (+x, +y) એટલે જમણે અને ઉપર.</p>
+<p lang="en">Deliver the letter to the flag on an imaginary map of Kapadvanj. Each wind card adds (x, y) once. Stay inside the map and use the exact number of moves.</p></header>
+<p id="coords"></p><div id="map" role="img"></div>
+<div id="cards" aria-label="પવન કાર્ડ · Wind cards"></div><p id="msg" role="status"></p>
+<div class="tools"><button id="undo">એક ચાલ પાછી · Undo</button><button id="reset">ફરી શરૂ · Reset</button><button id="next" hidden>આગળ · Next</button></div>
+<footer>મૌલિક રમત · Original game by <a href="https://math.hjinlabs.com/?lang=en&amp;utm_source=gamezone_wind_post&amp;utm_medium=classroom&amp;utm_campaign=india_math">ModuMath</a></footer>
+</main><script>
+const routes = [
+  {start:[0,0],goal:[3,2],limit:2,cards:[[2,0],[1,2],[-1,1],[0,2]]},
+  {start:[1,1],goal:[4,2],limit:2,cards:[[1,-2],[0,2],[-1,1],[2,3]]},
+  {start:[0,3],goal:[4,1],limit:3,cards:[[1,0],[0,2],[2,0],[-1,1],[1,-2]]}
+];
+const el = id => document.getElementById(id);
+const inside = ([x,y]) => x>=0 && x<=4 && y>=0 && y<=4;
+const same = ([x,y],[a,b]) => x===a && y===b;
+const add = ([x,y],[a,b]) => [x+a,y+b];
+const signed = n => n>0 ? '+'+n : String(n);
+const cardText = ([x,y]) => '('+signed(x)+', '+signed(y)+')';
+let level = 0, history = [];
+function draw() {
+  const r = routes[level];
+  const path = [r.start];
+  history.forEach(i => path.push(add(path[path.length-1],r.cards[i])));
+  const point = path[path.length-1];
+  const done = history.length===r.limit;
+  const won = done && same(point,r.goal);
+  el('coords').textContent = 'માર્ગ / Route '+(level+1)+'/3   ·   ✉ ('+point+')   →   ⚑ ('+r.goal+')   ·   ચાલ / Moves '+history.length+'/'+r.limit;
+  el('map').setAttribute('aria-label',el('coords').textContent);
+  el('map').replaceChildren();
+  for (let y=4;y>=0;y--) for(let x=0;x<=4;x++) {
+    const cell=document.createElement('div'); cell.className='cell';
+    const here=[x,y];
+    if (same(here,point)) { cell.classList.add('current'); cell.textContent=won?'✓':'✉'; }
+    else if (same(here,r.goal)) { cell.classList.add('target');cell.textContent='⚑'; }
+    else if (path.some(p=>same(p,here))) { cell.classList.add('past');cell.textContent='·'; }
+    const label=document.createElement('small');label.textContent=x+','+y;cell.append(label);
+    el('map').append(cell);
+  }
+  let legalCount=0;
+  el('cards').replaceChildren();
+  r.cards.forEach((v,i)=>{
+    const button=document.createElement('button');button.textContent=cardText(v);
+    const used=history.includes(i), legal=!done && !used && inside(add(point,v));
+    button.disabled=!legal;
+    if (used) button.textContent+=' ✓';
+    if (legal) legalCount++;
+    button.onclick=()=>{history.push(i);draw();};el('cards').append(button);
+  });
+  el('undo').disabled=history.length===0;
+  el('next').hidden=!won;
+  el('next').textContent=level===routes.length-1?'ફરી રમો · Replay':'આગળ · Next';
+  if (won) el('msg').textContent=level===routes.length-1?'ત્રણેય પત્ર પહોંચી ગયા! · All three delivered!':'પત્ર પહોંચી ગયો! · Delivered!';
+  else if (done || !legalCount) el('msg').textContent='એક ચાલ પાછી લો અને બીજો રસ્તો શોધો. · Undo and try a different route.';
+  else el('msg').textContent='કયું કાર્ડ તમને નજીક લાવશે? · Which card will you use?';
+}
+el('undo').onclick=()=>{history.pop();draw();};
+el('reset').onclick=()=>{history=[];draw();};
+el('next').onclick=()=>{level=(level+1)%routes.length;history=[];draw();};
+draw();
+</script></body></html>

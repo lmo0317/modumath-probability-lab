@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>दो थाल · Twin Thalis | ModuMath</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #182e2a; color: #fff6d9; font: 16px/1.5 "Nirmala UI",system-ui,sans-serif }
+main { max-width: 700px; margin: auto; padding: clamp(18px,4vw,40px) }
+header { border-bottom: 1px solid #91a58d; padding-bottom: 12px }
+h1 { font-size: clamp(2rem,6vw,3.5rem); margin: 0; line-height: 1.2 }
+h1 small { font-size: .45em; color: #efce8e; white-space: nowrap }
+p { margin: .65em 0 }
+#turn { background: #f4d797; color: #1e302c; display: inline-block; padding: 4px 12px; border-radius: 3px; font-weight: 750 }
+.trays { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 15px 0 }
+figure { margin: 0; text-align: center }
+.plate { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 35%,#f8dc9a,#cfa361 62%,#856735 64%,#f8d693 69%,#9a713a 73%); box-shadow: 0 8px 16px #0f211d; display: grid; place-content: center }
+.chips { width: clamp(65px,22vw,160px); display: grid; grid-template-columns: repeat(3,1fr); align-content: center; justify-items: center; gap: clamp(2px,1vw,7px) }
+.chip { width: clamp(13px,4.8vw,34px); aspect-ratio: 1; background: radial-gradient(circle at 35% 30%,#dc6851,#922f2a 76%); border: 1px solid #743321; border-radius: 50%; box-shadow: 1px 2px 1px #6b462f }
+figcaption { margin-top: 8px; font-weight: bold }
+.moves,.tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 }
+button { font: inherit; font-weight: 650; padding: 8px 13px; border-radius: 7px; border: 1px solid #97ad9b; background: #28483e; color: #fff6d9; cursor: pointer }
+.moves button { background: #f5e3c3; color: #263e34; border-color: transparent }
+button:disabled { opacity: .4; cursor: default }
+button:focus-visible, summary:focus-visible { outline: 3px solid #ffbc45; outline-offset: 3px }
+#feedback { min-height: 1.5em }
+summary { cursor: pointer }
+footer { margin-top: 22px; font-size: .9rem }
+a { color: #f8d693 }
+</style>
+</head>
+<body><main>
+<header><h1>दो थाल <small lang="en">Twin Thalis</small></h1>
+<p>एक ही स्क्रीन पर दो खिलाड़ी। एक थाल से 1 या 2 गोटियाँ उठाएँ, या दोनों से 1–1 उठाएँ। आख़िरी गोटी उठाने वाला जीतेगा।</p>
+<p lang="en">Two players share a screen. Take one or two counters from one plate, or one from each. Take the last counter to win.</p></header>
+<p id="turn" role="status"></p>
+<div class="trays">
+<figure><div class="plate"><div class="chips" id="left" aria-hidden="true"></div></div><figcaption id="leftCount"></figcaption></figure>
+<figure><div class="plate"><div class="chips" id="right" aria-hidden="true"></div></div><figcaption id="rightCount"></figcaption></figure>
+</div>
+<div class="moves" aria-label="चाल चुनें / Choose a move"></div>
+<div class="tools"><button id="hint">संकेत · Hint</button><button id="new">नई बाज़ी · New round</button></div>
+<p id="feedback" aria-live="polite"></p>
+<details><summary>चाल कैसे जाँचें? · How to reason about a move</summary><p>कागज़ पर (1, 1) और (1, 2) से खेलकर देखें। हर चाल के बाद क्या बचता है? फिर (3, 3) आज़माएँ।</p><p lang="en">Write each position as (left, right). A position is winning if at least one move leaves the next player a losing position. An empty pair gives the next player no move. Try labelling (1,1), (1,2), then (3,3) on paper.</p></details>
+<footer>मौलिक खेल · Original game by <a href="https://math.hjinlabs.com/?lang=en&amp;utm_source=gamesphere_twin_thalis&amp;utm_medium=classroom&amp;utm_campaign=india_math">ModuMath</a></footer>
+</main><script>
+const moves = [
+  { l: 1, r: 0, text: 'बायाँ −1 · L' }, { l: 2, r: 0, text: 'बायाँ −2 · L' },
+  { l: 0, r: 1, text: 'दायाँ −1 · R' }, { l: 0, r: 2, text: 'दायाँ −2 · R' },
+  { l: 1, r: 1, text: 'दोनों −1 · Both' }
+];
+const rounds = [[4,5],[3,3],[6,4],[2,5],[7,6]];
+const el = id => document.getElementById(id);
+const memo = new Map();
+function winning(l,r) {
+  const key = l + ',' + r;
+  if (!memo.has(key)) {
+    const result = moves.some(m => m.l <= l && m.r <= r && !winning(l-m.l,r-m.r));
+    memo.set(key,result);
+  }
+  return memo.get(key);
+}
+let round = 0, turn = 1, left, right;
+function draw() {
+  for (const [id,count,label] of [['left',left,'बायाँ · L'],['right',right,'दायाँ · R']]) {
+    el(id).replaceChildren(...Array.from({length:count}, () => {
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      return chip;
+    }));
+    el(id+'Count').textContent = label + ' · ' + count;
+  }
+  const ended = left + right === 0;
+  el('turn').textContent = ended ? 'खिलाड़ी ' + (3-turn) + ' जीता · Player ' + (3-turn) + ' wins!' : 'खिलाड़ी की बारी · Player ' + turn;
+  [...document.querySelector('.moves').children].forEach((b,i) => b.disabled = moves[i].l > left || moves[i].r > right);
+  el('hint').disabled = ended;
+}
+moves.forEach(m => {
+  const b = document.createElement('button'); b.textContent = m.text;
+  b.onclick = () => {
+    if (m.l > left || m.r > right) return;
+    left -= m.l; right -= m.r; turn = 3-turn;
+    el('feedback').textContent = ''; draw();
+  };
+  document.querySelector('.moves').append(b);
+});
+function start() {
+  [left,right] = rounds[round]; turn = 1;
+  el('feedback').textContent = ''; draw();
+}
+el('hint').onclick = () => {
+  const move = moves.find(m => m.l <= left && m.r <= right && !winning(left-m.l,right-m.r));
+  el('feedback').textContent = move ? 'यह चाल आज़माएँ · Try: ' + move.text + ' → (' + (left-move.l) + ', ' + (right-move.r) + ')' : 'यहाँ से पक्की जीत नहीं है। · An opponent who plays perfectly can win from here.';
+};
+el('new').onclick = () => { round = (round+1)%rounds.length; start(); };
+start();
+</script></body></html>
