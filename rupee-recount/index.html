@@ -17,6 +17,13 @@
 <script>
 'use strict';
 const byId = id => document.getElementById(id);
+const gameDirectory = new URLSearchParams(location.search).get('utm_source');
+if (['cubosapiens', 'odisha_browser_games', 'threej_games'].includes(gameDirectory)) {
+  const practiceLink = byId('app');
+  const practiceUrl = new URL(practiceLink.href);
+  practiceUrl.searchParams.set('utm_source', gameDirectory);
+  practiceLink.href = practiceUrl.href;
+}
 const labels = {
   en: {title:'Rupee Recount', facts:(n,v)=>`A stallholder counts ${n} notes worth ₹${v} in total. How many ₹10, ₹20 and ₹50 notes are in the till?`, hintTitle:'Get a hint', solutionTitle:'Show the worked answer', check:'Check my counts', hint:(n,v)=>`Imagine all ${n} notes were ₹10. The remaining ₹${v-10*n} comes from replacing some of them with ₹20 or ₹50 notes. Each replacement adds ₹10 or ₹40. Try the possible numbers of ₹50 notes, then apply the clue.`, worked:(a,b,c,n,v)=>`There are ${a} tens, ${b} twenties and ${c} fifties. ${a} + ${b} + ${c} = ${n} notes. ₹${10*a} + ₹${20*b} + ₹${50*c} = ₹${v}.`, feedback:(n,v)=>`Your counts give ${n} notes worth ₹${v}. Check the two totals and the clue.`,win:'That fits both totals and the clue!', reset:'New puzzle at midnight in India.', app:'Try another maths problem on ModuMath'},
   hi: {title:'हर दिन का हिसाब', facts:(n,v)=>`एक दुकानदार के पास कुल ${n} नोट हैं, जिनका कुल मूल्य ₹${v} है। इनमें ₹10, ₹20 और ₹50 के कितने-कितने नोट हैं?`,hintTitle:'संकेत देखें',solutionTitle:'हल देखें',check:'जवाब जाँचें',hint:(n,v)=>`मान लीजिए कि सभी ${n} नोट ₹10 के हैं। असली रकम इससे ₹${v-10*n} ज़्यादा है। ₹10 के एक नोट की जगह ₹20 या ₹50 का नोट रखने से रकम ₹10 या ₹40 बढ़ती है। ₹50 के नोटों की अलग-अलग संख्याएँ आज़माएँ और सुराग देखें।`,worked:(a,b,c,n,v)=>`₹10 के ${a}, ₹20 के ${b} और ₹50 के ${c} नोट हैं। कुल ${a} + ${b} + ${c} = ${n} नोट। कुल रकम ₹${10*a} + ₹${20*b} + ₹${50*c} = ₹${v}।`,feedback:(n,v)=>`आपके हिसाब में ${n} नोट हैं और कुल रकम ₹${v} है। दोनों जोड़ और सुराग फिर देखें।`,win:'सही! दोनों जोड़ और सुराग मेल खाते हैं।',reset:'भारत में आधी रात को नई पहेली आती है।',app:'ModuMath पर एक और गणित का सवाल हल करें'}
