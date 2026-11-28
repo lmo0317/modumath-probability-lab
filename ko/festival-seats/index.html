@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>축제 부스의 빈자리 | 모두의수학</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4ee;color:#15372d;font:1.04rem/1.7 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:42rem;margin:auto;padding:2.5rem 1rem}header{padding:1.4rem 0}h1{font-size:clamp(2.3rem,7vw,3.6rem);line-height:1.15;margin:.2rem 0 1.2rem}h2{font-size:1.25rem;margin:.2rem 0 .8rem}p{margin:.6rem 0}section{border:1px solid #cbd9c9;border-radius:1rem;background:white;padding:1.45rem;margin-bottom:1rem}.scene{background:#183f32;color:#fcfcf4}.equation{font-size:1.2rem;font-weight:650}.choices{display:grid;gap:.55rem;margin:.8rem 0}button{font:inherit;text-align:left;border:1px solid #b0c6b6;border-radius:.55rem;background:#f4f7f2;color:#17382b;padding:.65rem .95rem;cursor:pointer}button:hover,button:focus-visible{background:#e5f1db}button[aria-pressed=true]{border:2px solid #275631}.next{background:#235a43;color:white}.next:hover,.next:focus-visible{background:#184633}.feedback{min-height:1.65rem}a{color:#205938}footer{font-size:.92rem}small{font-weight:650}
+</style></head><body><main><header><small>중학교 수학 · 일차방정식</small><h1>축제 부스의 빈자리</h1><p>책상은 그대로인데, 앉는 방법을 바꾸니 남는 것이 달라졌다. 두 장면에 같은 식을 쓸 수 있을까?</p></header>
+<section class="scene"><h2>축제 준비실</h2><p>모든 책상에 4명씩 앉으면 <strong>학생 3명</strong>이 서 있다. 같은 책상에 5명씩 앉을 자리를 마련하면 빈자리가 모두 <strong>2개</strong>다. 학생 수는 그대로다.</p></section>
+<section aria-labelledby="question"><small id="progress">1 / 3</small><h2 id="question">책상 수를 x라 할 때, 학생 수를 나타내는 식은?</h2><div id="options" class="choices"></div><p id="feedback" aria-live="polite" class="feedback"></p><button id="next" class="next" hidden>다음 문제</button></section>
+<section id="finish" hidden><h2>풀이를 한 문장으로</h2><p>서 있는 학생은 앉은 학생 수에 더하고, 빈자리는 전체 자리 수에서 뺀다. 두 식이 같은 학생 수를 나타내므로 <strong>4x + 3 = 5x − 2</strong>다.</p><p>책상 5개와 학생 23명을 넣어 보자. 4명씩 앉으면 20명이 앉고 3명이 선다. 5명씩 앉을 자리는 25개라서 2개가 빈다.</p><h2>바꿔 풀기</h2><p>4명씩 앉았을 때 서 있는 학생을 4명으로 바꾸고 빈자리는 2개로 두면 어떻게 될까?</p><details><summary>답과 확인</summary><p>4x + 4 = 5x − 2이므로 책상은 6개, 학생은 28명이다. 24명이 앉으면 4명이 서고, 30자리에서는 2자리가 빈다.</p></details></section>
+<footer>모두의수학 제작팀(HJIN Labs)이 만든 활동입니다. <a href="https://math.hjinlabs.com/?utm_source=edubeige_festival&utm_medium=community&utm_campaign=kr_math">모두의수학에서 단계별 풀이와 비슷한 문제 살펴보기</a></footer>
+<noscript><p>책상 수를 x라 하면 학생 수는 4x + 3이면서 5x − 2입니다. 따라서 x = 5이고 학생은 23명입니다.</p></noscript>
+</main><script>
+const rounds=[
+ {q:"책상 수를 x라 할 때, 4명씩 앉는 장면에서 학생 수는?",items:["4x − 3명","4x + 3명","4(x + 3)명"],correct:1,replies:["서 있는 3명도 축제에 온 학생이야. 앉은 4x명과 어떻게 합칠까?","맞아. 앉은 4x명에 서 있는 3명을 더하면 4x + 3명이야.","3은 추가 책상 수가 아니라 서 있는 학생 수야. 4를 곱하는 대상은 책상 수 x야."]},
+ {q:"5명씩 앉을 자리를 마련했을 때의 식과 첫 번째 식을 연결하면?",items:["4x + 3 = 5x + 2","4x + 3 = 5(x − 2)","4x + 3 = 5x − 2"],correct:2,replies:["5x는 전체 자리 수야. 빈자리에도 사람이 앉아 있는지 생각해 봐.","빈 것은 책상 2개가 아니라 자리 2개야. 전체 자리에서 두 자리만 빼 보자.","맞아. 5x자리 중 두 자리가 비므로 5x − 2명이야. 두 식 모두 같은 학생 수야."]},
+ {q:"두 장면을 모두 만족하는 책상 수와 학생 수는?",items:["책상 5개 · 학생 23명","책상 5개 · 학생 25명","책상 3개 · 학생 15명"],correct:0,replies:["맞아. 양변에서 4x를 빼면 3 = x − 2, 따라서 x = 5야. 4 × 5 + 3은 23명이야.","25는 책상 5개에 5명씩 앉을 때의 전체 자리 수야. 두 자리가 비어 있어.","책상 3개에 4명씩 앉으면 15명 중 3명이 서지만, 5명씩 앉으면 빈자리가 없어. 두 번째 조건도 확인해 보자."]}
+];
+let stage=0;const el=id=>document.getElementById(id);
+function show(){
+ const round=rounds[stage];el("progress").textContent=(stage+1)+" / "+rounds.length;el("question").textContent=round.q;el("options").replaceChildren();el("feedback").textContent="";el("next").hidden=true;
+ round.items.forEach((label,index)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-pressed","false");b.onclick=()=>{for(const option of el("options").children)option.setAttribute("aria-pressed","false");b.setAttribute("aria-pressed","true");el("feedback").textContent=round.replies[index];el("next").hidden=index!==round.correct;el("next").textContent=stage===rounds.length-1?"검산하고 마무리":"다음 문제";};el("options").append(b);});
+}
+el("next").onclick=()=>{if(stage<rounds.length-1){stage++;show();el("options").firstElementChild.focus();}else{el("finish").hidden=false;el("next").hidden=true;el("finish").scrollIntoView({block:"nearest"});}};show();
+</script></body></html>
