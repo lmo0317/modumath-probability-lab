@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-IN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bengaluru by the square kilometre · ModuMath map collection</title>
+<meta name="description" content="Two open maps and a classroom activity on Bengaluru metro stations for Day 29 of the 2026 #30DayMapChallenge.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcfaf4;color:#17333b;font:17px/1.6 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:32px 24px 60px}header{border-bottom:1px solid #c6d4ca;padding-bottom:18px}h1{font:700 clamp(30px,5vw,54px)/1.08 Georgia,serif;max-width:780px;margin:10px 0 15px}h2{font:700 28px/1.2 Georgia,serif;margin:32px 0 8px}p{max-width:77ch}a,summary{color:#075b58}summary{cursor:pointer;font-weight:650}figure{margin:18px 0}img{display:block;width:100%;height:auto}.second{max-width:600px}figcaption,footer{font-size:15px}details{margin:9px 0;padding:10px 16px;background:#edf2eb;border-radius:4px}footer{border-top:1px solid #bdcfc4;margin-top:32px;padding-top:9px}
+</style>
+<main>
+<header><p>ModuMath · 29 November 2026 · <a href="https://30daymapchallenge.com/">#30DayMapChallenge</a>, Day 29: Raster</p>
+<h1>Bengaluru by the square kilometre</h1>
+<p>When you change the size of a map pixel, what happens to the story it tells? Start with the same 88 mapped metro station points in Bengaluru, Karnataka. These two maps count them and then measure the distance to them.</p></header>
+<h2>1. Count the occupied cells</h2>
+<figure><a href="station-counts.png"><img width="1612" height="1085" src="station-counts.png" alt="The metro branches occupy 82 one-kilometre cells on the left and 52 two-kilometre cells on the right. All 88 station points occur in both grids."></a>
+<figcaption>Both grids share an origin. The thin grey line outlines Bengaluru’s five city corporations. The count includes eight mapped points outside those wards.</figcaption></figure>
+<details><summary>One map has 30 fewer occupied cells. Did it lose 30 stations?</summary><p>Each 2 km square groups four of the 1 km squares together. If two of the smaller squares contain different stations, the larger square now counts as one occupied cell. The number of occupied cells falls from 82 to 52. Adding all the station counts still gives 88 in both grids.</p></details>
+<h2>2. Measure the gap from a cell centre</h2>
+<figure class="second"><a href="nearest-station.png"><img width="968" height="1085" src="nearest-station.png" alt="The map colours 714 cell centres within Bengaluru's ward boundaries by distance to the closest mapped metro station point. 318 fall within two kilometres."></a>
+<figcaption>Every coloured square has its centre inside the ward boundary. The nearest station may be across that boundary. The uncoloured area is outside the calculation.</figcaption></figure>
+<details><summary>318 of 714 centres are within 2 km. What percentage is that?</summary><p>318 ÷ 714 × 100 ≈ 44.5%. The denominator counts grid centres. To estimate the percentage of residents within walking distance, we would also need to know where people live, where station entrances are and which streets or paths connect them.</p></details>
+<p><a id="practice" href="https://math.hjinlabs.com/?lang=en&amp;utm_source=bengaluru_raster&amp;utm_medium=classroom&amp;utm_campaign=india_math#/?section=practice">Try a worked maths problem on ModuMath</a> · <a href="../bengaluru-metro-wards/">Explore the companion ward map</a></p>
+<footer><h2>Data and method</h2>
+<p>The station layer is the November 2026 snapshot from <a href="https://bharatlas.com/view/urban_rail_stations">bharatlas</a>, based on © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Ward boundaries are from <a href="https://bharatlas.com/view/wards_bengaluru_gba">OpenCity / Oorvani Foundation via bharatlas</a>, CC0. Each source station record contributes one point.</p>
+<p>We projected the points to UTM zone 43N (EPSG:32643), counted them in aligned squares and measured Euclidean distances. The maps and puzzle are by ModuMath, a Korean maths education team. AI assisted with Python and the explanatory text. The map colours come from the calculated grid values.</p>
+<p><a href="cells.csv" download>Download the cell values (CSV)</a> · <a href="build.py">Reproduction code</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">Derived data licence (ODbL 1.0)</a></p></footer>
+</main>
+<script>
+if (new URLSearchParams(location.search).get("via") === "mapchallenge") {
+  const link = document.getElementById("practice");
+  const dest = new URL(link.href);
+  dest.searchParams.set("utm_source","mapchallenge_bengaluru_raster");
+  link.href = dest.href;
+}
+</script></html>
