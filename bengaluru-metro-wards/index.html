@@ -19,13 +19,19 @@
 <form id="q1"><fieldset><legend>1 · Compare South and West</legend><label>What percentage of South’s wards contain a station point? <input type="number" step="any" required> %</label> <button>Check</button><output aria-live="polite"></output></fieldset></form>
 <form id="q2"><fieldset><legend>2 · Combine two corporations</legend><label>What percentage of all South and West wards combined contain a station point? Round to one decimal place. <input type="number" step="any" required> %</label> <button>Check</button><output aria-live="polite"></output></fieldset></form>
 <details><summary>Worked answers and a discussion question</summary><p>South has 18 ÷ 72 = 25%. West has 16 ÷ 112 ≈ 14.3%. Combining the wards gives (18 + 16) ÷ (72 + 112) = 34 ÷ 184 ≈ 18.5%. Taking the simple average of the two percentages would give each corporation equal weight. Why is that a different question?</p></details>
-<p><a href="https://math.hjinlabs.com/?lang=en&amp;utm_source=bharatlas_bengaluru_wards&amp;utm_medium=classroom&amp;utm_campaign=india_math#/?section=practice">Continue with ModuMath practice</a></p>
+<p><a id="practice" href="https://math.hjinlabs.com/?lang=en&amp;utm_source=bengaluru_metro_wards&amp;utm_medium=classroom&amp;utm_campaign=india_math#/?section=practice">Continue with ModuMath practice</a></p>
 <h2>What the map measures</h2>
 <p>Each station is represented by one OpenStreetMap point in the source. Of 88 Bengaluru points, 80 intersect exactly one ward and eight fall outside all 369 polygons. A station beside a boundary can serve people on either side. Walking routes, entrances, service frequency and ridership would be needed to answer other questions about access.</p>
 <p>Ward numbers repeat across corporations. Use the corporation and ward number together to identify a row. Eight source geometries needed repair before the spatial join. The downloadable file includes every ward, including those with a count of zero.</p>
 <p><a href="wards.geojson" download>Download the 369-ward GeoJSON</a> · <a href="rebuild.py">Reproduce the calculation in Python</a></p>
 <p class="credit">Derived map and exercise by ModuMath. Station data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via <a href="https://bharatlas.com/view/urban_rail_stations">bharatlas, 17 November 2026 snapshot</a>. Ward boundaries from OpenCity / Oorvani Foundation, CC0 1.0, via <a href="https://bharatlas.com/view/wards_bengaluru_gba">bharatlas, May 2026 snapshot</a>. The derived GeoJSON is available under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</p></main>
 <script>
+if (new URLSearchParams(location.search).get('via') === 'amche_atlas') {
+  const practice = document.getElementById('practice');
+  const destination = new URL(practice.href);
+  destination.searchParams.set('utm_source', 'amche_atlas');
+  practice.href = destination.href;
+}
 function question(id, answer, yes, hint) {
   const form = document.getElementById(id);
   form.addEventListener('submit', event => {
