@@ -17,11 +17,19 @@
 <script>
 'use strict';
 const byId = id => document.getElementById(id);
-const gameDirectory = new URLSearchParams(location.search).get('utm_source');
-if (['cubosapiens', 'odisha_browser_games', 'threej_games'].includes(gameDirectory)) {
+const referralSource = new URLSearchParams(location.search).get('utm_source');
+const campaignsBySource = new Map([
+  ['cubosapiens', 'india_math'],
+  ['odisha_browser_games', 'india_math'],
+  ['threej_games', 'india_math'],
+  ['math_is_fun', 'india_math'],
+  ['lorikroo_learning', 'global_math']
+]);
+if (campaignsBySource.has(referralSource)) {
   const practiceLink = byId('app');
   const practiceUrl = new URL(practiceLink.href);
-  practiceUrl.searchParams.set('utm_source', gameDirectory);
+  practiceUrl.searchParams.set('utm_source', referralSource);
+  practiceUrl.searchParams.set('utm_campaign', campaignsBySource.get(referralSource));
   practiceLink.href = practiceUrl.href;
 }
 const labels = {
