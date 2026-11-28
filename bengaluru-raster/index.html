@@ -26,10 +26,12 @@
 <p><a href="cells.csv" download>Download the cell values (CSV)</a> · <a href="build.py">Reproduction code</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">Derived data licence (ODbL 1.0)</a></p></footer>
 </main>
 <script>
-if (new URLSearchParams(location.search).get("via") === "mapchallenge") {
+const sources = new Map([["mapchallenge","mapchallenge_bengaluru_raster"],["threads","threads_bengaluru_raster"]]);
+const via = new URLSearchParams(location.search).get("via");
+if (sources.has(via)) {
   const link = document.getElementById("practice");
   const dest = new URL(link.href);
-  dest.searchParams.set("utm_source","mapchallenge_bengaluru_raster");
+  dest.searchParams.set("utm_source",sources.get(via));
   link.href = dest.href;
 }
 </script></html>
