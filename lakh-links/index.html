@@ -3,13 +3,23 @@
 <style>
 :root{color-scheme:light dark;font:clamp(16px,2vw,19px)/1.5 system-ui,sans-serif;color:#ecf8ef;background:#173a43}
 body{max-width:48rem;margin:0 auto;padding:clamp(12px,4vw,40px)}
+footer{margin-top:1.5rem}footer a{color:inherit;text-underline-offset:.2em}footer a:focus-visible{outline:3px solid #ffa931;outline-offset:3px}
 header{font-weight:700;color:#ffe399}h1{font-size:1.35rem}h2{line-height:1.25}button,summary{font:inherit;cursor:pointer}
 button{border:2px solid #bad4cb;border-radius:.55rem;background:#e3f5df;color:#123b43;padding:.5rem .7rem}
 button:disabled{opacity:.62}button:focus-visible,summary:focus-visible{outline:3px solid #ffa931;outline-offset:3px}
 .lakh-links-tile[aria-pressed=true]{background:#ffd57a;color:#192f36}summary{min-height:44px}
 @media(prefers-color-scheme:light){:root{color:#173a43;background:#f8f6ed}header{color:#345f46}}
 </style></head><body><header>ModuMath</header><main id="game"></main>
+<footer><a id="practice" href="https://math.hjinlabs.com/?lang=en&amp;utm_source=lakh_links&amp;utm_medium=classroom&amp;utm_campaign=india_math#/?section=practice"><span lang="hi">एक और सवाल हल करें</span> · Try a similar problem on ModuMath</a></footer>
 <script>
+const sourceParams = new URLSearchParams(location.search);
+const source = sourceParams.get('utm_source') || '';
+if (sourceParams.get('utm_campaign') === 'india_math' && /^[a-z0-9_-]{1,80}$/.test(source)) {
+  const practice = document.getElementById('practice');
+  const destination = new URL(practice.href);
+  destination.searchParams.set('utm_source', source);
+  practice.href = destination.href;
+}
 const YK={register(config){const rules=document.createElement('style');rules.textContent=config.css;document.head.append(rules);config.run(document.getElementById('game'));}};
 (function () {
   'use strict';
