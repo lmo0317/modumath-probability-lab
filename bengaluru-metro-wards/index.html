@@ -26,10 +26,11 @@
 <p><a href="wards.geojson" download>Download the 369-ward GeoJSON</a> · <a href="rebuild.py">Reproduce the calculation in Python</a></p>
 <p class="credit">Derived map and exercise by ModuMath. Station data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via <a href="https://bharatlas.com/view/urban_rail_stations">bharatlas, 17 November 2026 snapshot</a>. Ward boundaries from OpenCity / Oorvani Foundation, CC0 1.0, via <a href="https://bharatlas.com/view/wards_bengaluru_gba">bharatlas, May 2026 snapshot</a>. The derived GeoJSON is available under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</p></main>
 <script>
-if (new URLSearchParams(location.search).get('via') === 'amche_atlas') {
+const referral = new URLSearchParams(location.search).get('via');
+if (['amche_atlas', 'bhugyan_class10_transport'].includes(referral)) {
   const practice = document.getElementById('practice');
   const destination = new URL(practice.href);
-  destination.searchParams.set('utm_source', 'amche_atlas');
+  destination.searchParams.set('utm_source', referral);
   practice.href = destination.href;
 }
 function question(id, answer, yes, hint) {
