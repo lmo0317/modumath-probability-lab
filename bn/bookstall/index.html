@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="bn-IN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>বইয়ের দোকানে · Read a Kolkata bookstall receipt | ModuMath</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbfaf7;color:#182c29;font:1.08rem/1.65 "Noto Sans Bengali",system-ui,sans-serif}main{max-width:44rem;margin:auto;padding:2rem 1.15rem 4rem}
+h1,h2,p{margin:0 0 .65rem}h1{font-size:2.3rem;line-height:1.2}h2{font-size:1.3rem;margin-top:1.5rem}small,.gloss{color:#435c56}table{border-collapse:collapse;width:100%;margin:.7rem 0 1rem}td,th{text-align:left;border-bottom:1px solid #c9d8d2;padding:.5rem .35rem}
+.receipt{background:#fff;border:1px solid #becdc7;padding:1rem;border-radius:.4rem}.digits{font-size:1.1rem;word-spacing:.25em}details{margin:.35rem 0 1rem}summary,a{color:#075746}summary,button{cursor:pointer}form{margin:.8rem 0}label{display:block;font-weight:600}input,button{padding:.55rem;font:inherit;border:1px solid #668478;border-radius:.3rem}input{width:8rem}button{background:#145a48;color:white}output{display:block;min-height:1.7rem}footer{border-top:1px solid #a8bdb4;margin-top:1.4rem;padding-top:.75rem}a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #cc691a;outline-offset:3px}
+</style>
+<main>
+<h1>বইয়ের দোকানে</h1>
+<p lang="en">Read a Kolkata bookstall receipt</p>
+<p>মীরা কলকাতার এক বইয়ের দোকান থেকে দুটো খাতা আর একটা কলম কিনল। বিলটা পড়ে দেখো।</p>
+<p class="gloss" lang="en">Mira buys two notebooks and a pen. The prices are made up for this reading exercise. Amounts are in Indian rupees.</p>
+<section class="receipt" aria-label="Receipt">
+<table><thead><tr><th>জিনিস<br><small lang="en">Item</small></th><th>সংখ্যা<br><small lang="en">Quantity</small></th><th>একটির দাম<br><small lang="en">Price each</small></th></tr></thead>
+<tbody><tr><td>খাতা</td><td>২</td><td>₹১৮</td></tr><tr><td>কলম</td><td>১</td><td>₹৭</td></tr></tbody></table>
+<p>মীরা দিল ₹৫০। <small lang="en">Mira paid ₹50.</small></p>
+</section>
+<h2>অঙ্ক আর শব্দ <small lang="en">Digits and words</small></h2>
+<p class="digits">০=0 ১=1 ২=2 ৩=3 ৪=4 ৫=5 ৬=6 ৭=7 ৮=8 ৯=9</p>
+<p>খাতা <span lang="en">notebook</span> · কলম <span lang="en">pen</span> · মোট <span lang="en">total</span> · ফেরত <span lang="en">change</span></p>
+<h2>বিলটা পড়ো <small lang="en">Read and check</small></h2>
+<p lang="en">Enter Bengali or Western digits. Open each explanation to read the answer in words.</p>
+<form data-answer="18"><label for="q1">১. একটা খাতার দাম কত টাকা?</label><small lang="en">How much does one notebook cost?</small><br><input id="q1" aria-label="One notebook, in rupees" required autocomplete="off"> <button>যাচাই <span lang="en">Check</span></button><output aria-live="polite"></output></form>
+<details><summary>উত্তর ও ব্যাখ্যা · <span lang="en">Explanation</span></summary><p>একটা খাতার দাম আঠারো টাকা (₹১৮)। <span lang="en">আঠারো means eighteen. The column gives the price of one notebook.</span></p></details>
+<form data-answer="43"><label for="q2">২. সব মিলিয়ে কত টাকা হল?</label><small lang="en">What is the total?</small><br><input id="q2" aria-label="Total, in rupees" required autocomplete="off"> <button>যাচাই <span lang="en">Check</span></button><output aria-live="polite"></output></form>
+<details><summary>উত্তর ও ব্যাখ্যা · <span lang="en">Explanation</span></summary><p>দুটো খাতার দাম ছত্রিশ টাকা। কলমের দাম সাত টাকা। মোট তেতাল্লিশ টাকা। ২ × ১৮ + ৭ = ৪৩।</p><p lang="en">Two notebooks cost thirty-six rupees. The pen adds seven. তেতাল্লিশ is forty-three.</p></details>
+<form data-answer="7"><label for="q3">৩. মীরা কত টাকা ফেরত পেল?</label><small lang="en">How much change did Mira receive?</small><br><input id="q3" aria-label="Change, in rupees" required autocomplete="off"> <button>যাচাই <span lang="en">Check</span></button><output aria-live="polite"></output></form>
+<details><summary>উত্তর ও ব্যাখ্যা · <span lang="en">Explanation</span></summary><p>পঞ্চাশ থেকে তেতাল্লিশ বাদ দিলে থাকে সাত। মীরা সাত টাকা ফেরত পেল। ৫০ − ৪৩ = ৭।</p><p lang="en">পঞ্চাশ is fifty. সাত টাকা ফেরত means seven rupees in change.</p></details>
+<footer><p lang="en">Made by ModuMath. <a href="https://math.hjinlabs.com/?lang=en&amp;utm_source=bengali_bookstall&amp;utm_medium=lesson&amp;utm_campaign=india_math#/?section=practice">Try a different maths problem in English</a>.</p></footer>
+</main>
+<script>
+const bengaliDigits = "০১২৩৪৫৬৭৮৯";
+document.querySelectorAll("form[data-answer]").forEach(form => {
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const value = form.querySelector("input").value.trim().replace(/[০-৯]/g, digit => bengaliDigits.indexOf(digit));
+    form.querySelector("output").textContent = value === form.dataset.answer
+      ? "ঠিক হয়েছে। Correct!"
+      : "আবার চেষ্টা করো। Try again, or open the explanation.";
+  });
+});
+</script>
+</html>
