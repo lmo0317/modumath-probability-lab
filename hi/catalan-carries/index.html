@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>कैटलन संख्याएँ और द्विआधारी अंक | Catalan numbers in binary · ModuMath</title>
+<style>
+  :root { color-scheme: light; font: 18px/1.65 system-ui, sans-serif; color: #172c34; background: #f5f4ef; }
+  body { max-width: 46rem; padding: 1.2rem; margin: auto; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  a { color: #075d69; } button, input { font: inherit; padding: .22rem .5rem; }
+  h1, h2 { line-height: 1.25; } h1 { margin: 1.6rem 0 .6rem; }
+  details, form { border-top: 1px solid #9aaba9; padding: .85rem 0; }
+  summary { cursor: pointer; font-weight: 650; } output { display: block; margin: .8rem 0; font-weight: 600; }
+  footer { margin-top: 2rem; font-size: .9rem; } [hidden] { display: none !important; }
+  @media print { :root { font-size: 11pt; color: black; background: white; } button, form { display: none; } }
+</style>
+</head>
+<body>
+<header><strong>ModuMath</strong><button id="language" type="button" lang="en">Read in English</button></header>
+<main>
+<article lang="hi" id="hi">
+<h1>कैटलन संख्या में 2 कितनी बार आता है?</h1>
+<p>किसी धन पूर्णांक का द्विआधारी रूप उसके गुणनखंडों के बारे में क्या बताता है? बिना किसी बड़े फैक्टोरियल को निकाले नीचे की दोनों संख्याएँ ढूँढ़िए।</p>
+<p>मान लें Cₙ = (2n चुनें n)/(n + 1), जहाँ “a चुनें b” द्विपद गुणांक है। 1 से 2026 तक कितने n के लिए Cₙ विषम है? और 0 से 1022 तक कितने n के लिए Cₙ, 4 से विभाज्य है पर 8 से नहीं?</p>
+<details><summary>पहला संकेत</summary><p>n! में 2 के घातांक को गिनने के लिए पहले 2 के सभी गुणज गिनिए, फिर 4 के, फिर 8 के। जैसे 8 तीन बार गिना जाता है।</p></details>
+<details><summary>द्विआधारी अंकों से प्रमाण</summary><p>v₂(m) से हमारा मतलब m में 2 के घातांक से है। s(n) को n के द्विआधारी रूप में 1 की संख्या मानिए और s(0) = 0 लीजिए। तब v₂(n!) = ⌊n/2⌋ + ⌊n/4⌋ + … = n − s(n)। आखिरी समानता इसलिए है कि स्थान j पर अंक 1 इस योग में 2ʲ⁻¹ + … + 1 = 2ʲ − 1 जोड़ता है। इकाई के स्थान का योगदान शून्य है।</p>
+<p>2n के द्विआधारी रूप के अंत में एक शून्य जुड़ता है, इसलिए s(2n) = s(n)। अब (2n)!/(n!)² में 2 का घातांक s(n) है। n + 1 से भाग देने पर v₂(Cₙ) = s(n) − v₂(n + 1) मिलता है। Cₙ पूर्णांक है क्योंकि यह (2n चुनें n) − (2n चुनें n + 1) के बराबर है।</p>
+<p>यदि n के अंत में t बार 1 है, तो 1 जोड़ने पर ये t अंक 0 हो जाते हैं और इनसे पहले का 0, 1 हो जाता है। इसलिए v₂(n + 1) = t और s(n + 1) = s(n) − t + 1। नतीजा है <strong>v₂(Cₙ) = s(n + 1) − 1</strong>।</p></details>
+<details><summary>दोनों गिनतियाँ जाँचिए</summary><p>विषम होने के लिए n + 1 में एक ही 1 चाहिए। यहाँ n + 1, 2 से 2027 तक है, अतः 2¹ से 2¹⁰ तक की <strong>10</strong> घातें मिलती हैं। दूसरे प्रश्न में n + 1, 1 से 1023 तक है। दस द्विआधारी स्थानों में से ठीक तीन पर 1 चुनने के <strong>120</strong> तरीके हैं। ऐसे हर n के लिए v₂(Cₙ) = 2 है।</p></details>
+</article>
+<article lang="en" id="en" hidden>
+<h1>How many factors of two hide in a Catalan number?</h1>
+<p>What can the digits of an index tell you about a number too large to write down? Solve both counts without expanding a factorial.</p>
+<p>Write Cₙ = (2n choose n)/(n + 1). For how many indices from 1 through 2026 is Cₙ odd? For how many indices from 0 through 1022 is Cₙ divisible by 4 but not by 8?</p>
+<details><summary>First hint</summary><p>To count the factors of two in n!, count all multiples of 2, then all multiples of 4, then all multiples of 8, and so on. The factor 8, for instance, is counted three times.</p></details>
+<details><summary>Prove it using binary digits</summary><p>Write v₂(m) for the exponent of 2 in m and s(n) for the number of ones in the binary representation of n, with s(0) = 0. Then v₂(n!) = ⌊n/2⌋ + ⌊n/4⌋ + … = n − s(n). To see the last equality, a one in position j contributes 2ʲ⁻¹ + … + 1 = 2ʲ − 1 to the sum. The units digit contributes zero.</p>
+<p>Doubling n appends a zero in binary, so s(2n) = s(n). Subtracting the two factorial exponents in (2n)!/(n!)² leaves s(n). Dividing by n + 1 gives v₂(Cₙ) = s(n) − v₂(n + 1). The quotient Cₙ is an integer since it is also (2n choose n) − (2n choose n + 1).</p>
+<p>If n ends in t ones, adding one changes them to zeros and flips the preceding zero to one. Thus v₂(n + 1) = t and s(n + 1) = s(n) − t + 1. We have proved <strong>v₂(Cₙ) = s(n + 1) − 1</strong>.</p></details>
+<details><summary>Check both counts</summary><p>For an odd Cₙ, the number n + 1 must be a power of 2. The integers 2 through 2027 include 2¹ through 2¹⁰, giving <strong>10</strong> indices. For the other count, n + 1 ranges from 1 through 1023. Choose exactly three of ten binary positions to contain a one. This gives <strong>120</strong> indices for which v₂(Cₙ) = 2.</p></details>
+</article>
+<form id="explorer"><label for="index"><span data-lang="hi">कोई सूचकांक चुनें</span><span data-lang="en" hidden>Try an index</span> n (0–4095)</label>
+<input id="index" type="number" min="0" max="4095" step="1" value="6" required>
+<output id="result" for="index" aria-live="polite"></output></form>
+</main>
+<footer><a id="practice" href="https://math.hjinlabs.com/?lang=en&amp;utm_source=catalan_binary_handout&amp;utm_medium=worksheet&amp;utm_campaign=india_math#/?section=practice"><span data-lang="hi">ModuMath टीम की स्कूली गणित अभ्यास सामग्री (अंग्रेज़ी)</span><span data-lang="en" hidden>School maths practice from the ModuMath team</span></a></footer>
+<script>
+  const field = document.querySelector('#index');
+  const result = document.querySelector('#result');
+  const changeLanguage = document.querySelector('#language');
+  const query = new URLSearchParams(location.search);
+  if (query.get('utm_source') === 'goa_olympiad_catalan') {
+    const practice = document.querySelector('#practice');
+    const destination = new URL(practice.href);
+    destination.searchParams.set('utm_source', 'goa_olympiad_catalan');
+    practice.href = destination.href;
+  }
+  let language = query.get('lang') === 'en' ? 'en' : 'hi';
+  function showExample() {
+    if (!field.validity.valid || !Number.isInteger(field.valueAsNumber)) {
+      result.textContent = language === 'hi' ? '0 से 4095 तक कोई पूर्णांक चुनें।' : 'Choose a whole number from 0 through 4095.';
+      return;
+    }
+    const n = field.valueAsNumber;
+    const binary = (n + 1).toString(2);
+    const ones = Array.from(binary).filter(digit => digit === '1').length;
+    result.textContent = language === 'hi'
+      ? `n + 1 = ${n + 1} = ${binary}₂। इसमें 1 की संख्या ${ones} है। v₂(Cₙ) = ${ones - 1}।`
+      : `n + 1 = ${n + 1} = ${binary}₂. It has ${ones} one-bits, so v₂(Cₙ) = ${ones - 1}.`;
+  }
+  function renderLanguage() {
+    document.documentElement.lang = language;
+    for (const section of document.querySelectorAll('article[lang]')) section.hidden = section.lang !== language;
+    for (const text of document.querySelectorAll('[data-lang]')) text.hidden = text.dataset.lang !== language;
+    changeLanguage.textContent = language === 'en' ? 'हिन्दी में पढ़ें' : 'Read in English';
+    changeLanguage.lang = language === 'en' ? 'hi' : 'en';
+    showExample();
+  }
+  field.addEventListener('input', showExample);
+  document.querySelector('#explorer').addEventListener('submit', event => event.preventDefault());
+  changeLanguage.addEventListener('click', () => { language = language === 'hi' ? 'en' : 'hi'; renderLanguage(); });
+  renderLanguage();
+</script>
+</body>
+</html>
